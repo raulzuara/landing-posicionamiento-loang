@@ -192,6 +192,8 @@ footer a{color:#E6E6EA}
 /* sticky mobile */
 .mbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr;padding:10px;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08)}
 .mbar .btn{padding:13px 10px;font-size:15px;width:100%;box-sizing:border-box;justify-content:center}
+.mbar{transition:transform .25s ease,opacity .25s ease}
+.mbar.oculta{transform:translateY(110%);opacity:0;pointer-events:none}
 @media(min-width:720px){
  h1{font-size:48px}
  .inc{grid-template-columns:repeat(2,1fr)}
@@ -477,7 +479,7 @@ footer a{color:#E6E6EA}
  </div>
 </footer>
 
-<div class="mbar">
+<div class="mbar" id="mbar">
  <a class="btn btn-o" href="#form">Estudio gratis</a>
 </div>
 
@@ -569,6 +571,9 @@ document.getElementById('leadform').addEventListener('submit',function(e){
    clearTimeout(lento);btn.disabled=false;btn.innerHTML=txtBtn;err.style.display='block';
  });
 });
+// Barra fija del móvil: se oculta mientras el formulario está en pantalla para no tapar el botón de enviar
+(function(){var m=document.getElementById('mbar'),fm=document.getElementById('form');if(!m||!fm||!('IntersectionObserver' in window))return;
+ new IntersectionObserver(function(es){es.forEach(function(e){m.classList.toggle('oculta',e.isIntersecting);});},{threshold:0}).observe(fm);})();
 </script>
 </body>
 </html>
