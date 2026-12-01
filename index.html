@@ -64,6 +64,12 @@ input:focus,select:focus{outline:none;border-color:var(--o);box-shadow:0 0 0 4px
 .form .btn{width:100%;margin-top:16px;font-size:18px}
 .legal-c{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--mut);margin-top:12px}
 .legal-c input{width:18px;height:18px;flex:none;margin-top:2px}
+.q-web{border:0;padding:0;margin:12px 0 0;min-width:0}
+.q-web legend{display:block;font-size:14px;font-weight:700;margin:0 0 6px;padding:0}
+.q-web .opts{display:flex;gap:10px;flex-wrap:wrap}
+.q-web .opt{display:flex;align-items:center;gap:8px;flex:1 1 140px;margin:0;font-weight:600;font-size:15px;padding:12px 14px;border:1.5px solid #E2D6CC;border-radius:10px;background:#fff;cursor:pointer}
+.q-web .opt input{width:18px;height:18px;flex:none;margin:0;padding:0}
+.q-web-nota{display:none;font-size:13px;color:#8A1F1F;margin-top:6px}
 .or{text-align:center;font-size:13px;color:var(--mut);margin:14px 0 10px;position:relative}
 .alt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .alt .btn{padding:12px;font-size:15px}
@@ -267,8 +273,16 @@ footer a{color:#E6E6EA}
     <input id="f-nombre" name="nombre" autocomplete="name" required placeholder="Tu nombre">
     <label for="f-tel">Teléfono</label>
     <input id="f-tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required placeholder="600 000 000">
+    <fieldset class="q-web">
+     <legend>¿Tienes un negocio con web propia?</legend>
+     <div class="opts">
+      <label class="opt"><input type="radio" name="negocio_web" value="Sí" required> Sí</label>
+      <label class="opt"><input type="radio" name="negocio_web" value="No, todavía no" required> No, todavía no</label>
+     </div>
+     <p class="q-web-nota" id="q-web-nota">Este servicio es solo para negocios que ya tienen página web.</p>
+    </fieldset>
     <label for="f-web">Tu página web</label>
-    <input id="f-web" name="web" inputmode="url" autocomplete="url" placeholder="tuempresa.es  (necesario para este servicio)">
+    <input id="f-web" name="web" type="text" inputmode="url" autocomplete="url" required placeholder="tuempresa.es">
     <label for="f-prov">Provincia</label>
     <select id="f-prov" name="provincia" required>
      <option value="">Elige tu provincia</option>
@@ -489,11 +503,18 @@ function conv(){if(typeof gtag==='function'){gtag('event','conversion',{'send_to
 // Teléfono: se aceptan espacios, guiones, puntos, paréntesis y prefijo +34; basta con 9 dígitos o más
 (function(){var t=document.getElementById('f-tel');t.addEventListener('input',function(){t.setCustomValidity('');});})();
 function telValido(x){var d=String(x||'').replace(/\D/g,'');return d.length>=9&&d.length<=15;}
+// Web obligatoria: debe parecer un dominio (tuempresa.es, www.tuempresa.com, https://...)
+(function(){var w=document.getElementById('f-web');w.addEventListener('input',function(){w.setCustomValidity('');});})();
+function webValida(x){var t=String(x||'').trim().replace(/^https?:\/\//i,'');return /^[^\s\/.@]+(\.[^\s\/.@]+)+(\/\S*)?$/.test(t)&&/\.[a-z\u00C0-\u024F]{2,}(\/|$)/i.test(t);}
+// Si responde que no tiene web, se le recuerda que el servicio es para quien ya la tiene
+(function(){var n=document.getElementById('q-web-nota');document.querySelectorAll('input[name=negocio_web]').forEach(function(r){r.addEventListener('change',function(){n.style.display=(r.checked&&r.value!=='Sí')?'block':'none';});});})();
 
 document.getElementById('leadform').addEventListener('submit',function(e){
  e.preventDefault();var f=e.target;
  var tel=f.elements['telefono'];
  tel.setCustomValidity(tel.value.trim()&&!telValido(tel.value)?'Escribe un teléfono válido (al menos 9 dígitos).':'');
+ var web=f.elements['web'];
+ web.setCustomValidity(web.value.trim()&&!webValida(web.value)?'Escribe la dirección de tu web (por ejemplo, tuempresa.es).':'');
  if(!f.checkValidity()){f.reportValidity();return;}
  var btn=f.querySelector('button[type=submit]'),ok=document.getElementById('okmsg'),err=document.getElementById('errmsg');
  var txtBtn=btn.innerHTML;
@@ -501,7 +522,8 @@ document.getElementById('leadform').addEventListener('submit',function(e){
  var datos={
   'Nombre':v('nombre'),
   'Teléfono':v('telefono'),
-  'Web actual':v('web')||'No tiene web',
+  '¿Negocio con web propia?':(f.querySelector('input[name=negocio_web]:checked')||{}).value||'—',
+  'Web actual':v('web'),
   'Provincia':v('provincia'),
   'Acepta privacidad y llamada':f.elements['privacidad'].checked?'Sí':'No',
   'GCLID (Google Ads)':v('gclid')||'—',
@@ -539,7 +561,7 @@ document.getElementById('leadform').addEventListener('submit',function(e){
    var j={};try{j=JSON.parse(t);}catch(x){}
    // FormSubmit responde HTTP 200 también cuando falla: hay que mirar "success"
    if(String(j.success)!=='true'){throw new Error(j.message||'Respuesta no válida');}
-   clearTimeout(lento);conv();ok.style.display='block';f.reset();btn.innerHTML=txtBtn;
+   clearTimeout(lento);conv();ok.style.display='block';f.reset();document.getElementById('q-web-nota').style.display='none';btn.innerHTML=txtBtn;
  }).catch(function(x){
    if(window.console)console.warn('Envío del formulario no completado:',x&&x.message);
    clearTimeout(lento);btn.disabled=false;btn.innerHTML=txtBtn;err.style.display='block';
