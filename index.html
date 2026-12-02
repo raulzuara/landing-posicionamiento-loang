@@ -43,7 +43,7 @@ a{color:inherit}
 h1{font-size:36px;line-height:1.08;letter-spacing:-1px;margin:16px 0 14px;font-weight:900}
 h1 em{font-style:normal;color:var(--o)}
 .lead{font-size:19px;color:var(--mut);max-width:560px}
-.price-hero{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:22px 0}
+.price-hero{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:14px 0 16px}
 .ph-box{background:var(--ink);color:#fff;border-radius:14px;padding:12px 18px;display:flex;align-items:baseline;gap:8px}
 .ph-box strong{font-size:34px;font-weight:900;color:var(--o2);letter-spacing:-1px}
 .ph-box span{font-size:14px;opacity:.85}
@@ -62,7 +62,7 @@ label{display:block;font-size:14px;font-weight:700;margin:12px 0 6px}
 input,select{width:100%;font:inherit;font-size:16px;padding:14px;border:1.5px solid #E2D6CC;border-radius:10px;background:#fff;color:var(--ink)}
 input:focus,select:focus{outline:none;border-color:var(--o);box-shadow:0 0 0 4px rgba(242,107,29,.15)}
 .form .btn{width:100%;margin-top:16px;font-size:18px}
-.legal-c{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--mut);margin-top:12px}
+.legal-c{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--mut);margin-top:8px;line-height:1.35}
 .legal-c input{width:18px;height:18px;flex:none;margin-top:2px}
 .q-web{border:0;padding:0;margin:12px 0 0;min-width:0}
 .q-web legend{display:block;font-size:14px;font-weight:700;margin:0 0 6px;padding:0}
@@ -247,8 +247,7 @@ footer a{color:#E6E6EA}
    <p class="lead">Somos una agencia SEO para pymes: aprovechamos <b>tu web actual</b> y hacemos SEO local para tus servicios en tu provincia y en 8 localidades más. Más visibilidad, más visitas y más clientes, sin hacer una web nueva.</p>
    <a class="btn btn-o only-m" href="#form" style="margin-top:16px;width:100%">Quiero mi estudio gratis →</a>
    <div class="price-hero">
-    <div class="ph-box"><strong>79 €</strong><span>+ IVA / mes</span></div>
-    <div class="ph-note">Todo incluido.<br><b>Sin permanencia.</b></div>
+    <div class="ph-box"><strong>79 €/mes</strong><span>+ IVA · sin permanencia</span></div>
    </div>
    <ul class="checks">
     <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E9E5A" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Compromiso por escrito: entre los 10 primeros resultados de Google en 30 días</li>
@@ -275,22 +274,8 @@ footer a{color:#E6E6EA}
     <input id="f-nombre" name="nombre" autocomplete="name" required placeholder="Tu nombre">
     <label for="f-tel">Teléfono</label>
     <input id="f-tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required placeholder="600 000 000">
-    <fieldset class="q-web">
-     <legend>¿Tienes un negocio con web propia?</legend>
-     <div class="opts">
-      <label class="opt"><input type="radio" name="negocio_web" value="Sí" required> Sí</label>
-      <label class="opt"><input type="radio" name="negocio_web" value="No, todavía no" required> No, todavía no</label>
-     </div>
-    </fieldset>
-    <div class="web-campo" id="web-campo">
-     <label for="f-web">Tu página web</label>
-     <input id="f-web" name="web" type="text" inputmode="url" autocomplete="url" placeholder="tuempresa.es">
-    </div>
-    <label for="f-prov">Provincia</label>
-    <select id="f-prov" name="provincia" required>
-     <option value="">Elige tu provincia</option>
-     <option>A Coruña</option><option>Álava</option><option>Albacete</option><option>Alicante</option><option>Almería</option><option>Asturias</option><option>Ávila</option><option>Badajoz</option><option>Baleares</option><option>Barcelona</option><option>Burgos</option><option>Cáceres</option><option>Cádiz</option><option>Cantabria</option><option>Castellón</option><option>Ceuta</option><option>Ciudad Real</option><option>Córdoba</option><option>Cuenca</option><option>Girona</option><option>Granada</option><option>Guadalajara</option><option>Gipuzkoa</option><option>Huelva</option><option>Huesca</option><option>Jaén</option><option>La Rioja</option><option>Las Palmas</option><option>León</option><option>Lleida</option><option>Lugo</option><option>Madrid</option><option>Málaga</option><option>Melilla</option><option>Murcia</option><option>Navarra</option><option>Ourense</option><option>Palencia</option><option>Pontevedra</option><option>Salamanca</option><option>Santa Cruz de Tenerife</option><option>Segovia</option><option>Sevilla</option><option>Soria</option><option>Tarragona</option><option>Teruel</option><option>Toledo</option><option>Valencia</option><option>Valladolid</option><option>Bizkaia</option><option>Zamora</option><option>Zaragoza</option>
-    </select>
+    <label for="f-web">Tu web <small style="font-weight:500;color:var(--mut)">(opcional)</small></label>
+    <input id="f-web" name="web" type="text" inputmode="url" autocomplete="url" placeholder="tuempresa.es">
     <input type="hidden" name="gclid" id="f-gclid">
     <input type="hidden" name="utm" id="f-utm">
     <label class="legal-c"><input type="checkbox" name="privacidad" required> <span>Acepto la <a href="https://grupoloang.es/politica-de-privacidad/" target="_blank" rel="noopener nofollow">política de privacidad</a> y que Grupo Loang me llame para presentarme el estudio.</span></label>
@@ -506,19 +491,11 @@ function conv(){if(typeof gtag==='function'){gtag('event','conversion',{'send_to
 // Teléfono: se aceptan espacios, guiones, puntos, paréntesis y prefijo +34; basta con 9 dígitos o más
 (function(){var t=document.getElementById('f-tel');t.addEventListener('input',function(){t.setCustomValidity('');});})();
 function telValido(x){var d=String(x||'').replace(/\D/g,'');return d.length>=9&&d.length<=15;}
-// Web obligatoria: debe parecer un dominio (tuempresa.es, www.tuempresa.com, https://...)
-(function(){var w=document.getElementById('f-web');w.addEventListener('input',function(){w.setCustomValidity('');});})();
-function webValida(x){var t=String(x||'').trim().replace(/^https?:\/\//i,'');return /^[^\s\/.@]+(\.[^\s\/.@]+)+(\/\S*)?$/.test(t)&&/\.[a-z\u00C0-\u024F]{2,}(\/|$)/i.test(t);}
-// La web solo se pide (y es obligatoria) si responde «Sí»; con «No, todavía no» se oculta y se puede enviar sin web
-function ajustaWeb(){var si=document.querySelector('input[name=negocio_web][value="Sí"]').checked;var c=document.getElementById('web-campo'),w=document.getElementById('f-web');c.style.display=si?'block':'none';w.required=si;if(!si){w.value='';w.setCustomValidity('');}}
-document.querySelectorAll('input[name=negocio_web]').forEach(function(r){r.addEventListener('change',ajustaWeb);});
-
+// Web opcional: se acepta con o sin https, o solo el dominio; nunca bloquea el envío
 document.getElementById('leadform').addEventListener('submit',function(e){
  e.preventDefault();var f=e.target;
  var tel=f.elements['telefono'];
  tel.setCustomValidity(tel.value.trim()&&!telValido(tel.value)?'Escribe un teléfono válido (al menos 9 dígitos).':'');
- var web=f.elements['web'];
- web.setCustomValidity(web.required&&web.value.trim()&&!webValida(web.value)?'Escribe la dirección de tu web (por ejemplo, tuempresa.es).':'');
  if(!f.checkValidity()){f.reportValidity();return;}
  var btn=f.querySelector('button[type=submit]'),ok=document.getElementById('okmsg'),err=document.getElementById('errmsg');
  var txtBtn=btn.innerHTML;
@@ -526,9 +503,7 @@ document.getElementById('leadform').addEventListener('submit',function(e){
  var datos={
   'Nombre':v('nombre'),
   'Teléfono':v('telefono'),
-  'Tiene web':((f.querySelector('input[name=negocio_web]:checked')||{}).value==='Sí')?'Sí':'No',
-  'Web actual':v('web')||'No tiene web',
-  'Provincia':v('provincia'),
+  'Web actual':v('web')||'—',
   'Acepta privacidad y llamada':f.elements['privacidad'].checked?'Sí':'No',
   'GCLID (Google Ads)':v('gclid')||'—',
   'UTM':v('utm')||'—',
@@ -537,7 +512,7 @@ document.getElementById('leadform').addEventListener('submit',function(e){
  };
  var cuerpo=Object.keys(datos).map(function(k){return k+': '+datos[k];}).join('\n');
  var payload=Object.assign({
-  _subject:'Nueva solicitud de estudio gratuito: '+datos['Nombre']+' ('+datos['Provincia']+')',
+  _subject:'Nueva solicitud de estudio gratuito: '+datos['Nombre'],
   _template:'table',_captcha:'false',
   mensaje:'Nueva solicitud de estudio gratuito de posicionamiento web (79 € + IVA/mes):\n\n'+cuerpo
  },datos);
@@ -556,7 +531,7 @@ document.getElementById('leadform').addEventListener('submit',function(e){
   var ctl=('AbortController' in window)?new AbortController():null;
   var tm=setTimeout(function(){if(ctl)ctl.abort();},4000);
   var hp=f.elements['website'];
-  fetch(AVISO_LEAD_URL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({nombre:datos['Nombre']||'',ciudad:datos['Provincia']||'',website:hp&&hp.value||''}),keepalive:true,signal:ctl?ctl.signal:undefined})
+  fetch(AVISO_LEAD_URL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({nombre:datos['Nombre']||'',ciudad:'',website:hp&&hp.value||''}),keepalive:true,signal:ctl?ctl.signal:undefined})
    .catch(function(){})
    .then(function(){clearTimeout(tm);});
  };
@@ -565,7 +540,7 @@ document.getElementById('leadform').addEventListener('submit',function(e){
    var j={};try{j=JSON.parse(t);}catch(x){}
    // FormSubmit responde HTTP 200 también cuando falla: hay que mirar "success"
    if(String(j.success)!=='true'){throw new Error(j.message||'Respuesta no válida');}
-   clearTimeout(lento);conv();ok.style.display='block';f.reset();ajustaWeb();btn.innerHTML=txtBtn;
+   clearTimeout(lento);conv();ok.style.display='block';f.reset();btn.innerHTML=txtBtn;
  }).catch(function(x){
    if(window.console)console.warn('Envío del formulario no completado:',x&&x.message);
    clearTimeout(lento);btn.disabled=false;btn.innerHTML=txtBtn;err.style.display='block';
